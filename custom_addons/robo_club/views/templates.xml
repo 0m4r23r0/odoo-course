@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="robo_lessons_page" name="Занятия клуба робототехники">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-4">
+                <h1>Занятия клуба робототехники</h1>
+                <ul t-if="lessons">
+                    <li t-foreach="lessons" t-as="lesson">
+                        <span t-field="lesson.name"/> —
+                        <span t-field="lesson.date"/>
+                    </li>
+                </ul>
+                <p t-else="">Опубликованных занятий пока нет.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="robo_portal_home" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_my_home')]" position="inside">
+            <section class="mt-3">
+                <h2>Мои занятия в клубе робототехники</h2>
+                <p>Количество занятий: <t t-out="robo_lesson_count"/></p>
+            </section>
+        </xpath>
+    </template>
+</odoo>

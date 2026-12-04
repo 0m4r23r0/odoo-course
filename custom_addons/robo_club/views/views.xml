@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="robo_club.lesson_list">
+        <field name="name">robo_club.lesson.list</field>
+        <field name="model">robo.lesson</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="publish_on_site"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="robo_club.lesson_form">
+        <field name="name">robo_club.lesson.form</field>
+        <field name="model">robo.lesson</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet string="Занятие">
+                    <h1>
+                        <field name="name" nolabel="1"/>
+                    </h1>
+                    <h2>
+                        <field name="date" nolabel="1"/>
+                    </h2>
+                    <group>
+                        <field name="publish_on_site"/>
+                        <field name="report_id" domain="[('lesson_id','=',False)]"/>
+                        <field name="member_count"/>
+                        <field name="best_task"/>
+                    </group>
+                    <button name="action_find_best_task"
+                            type="object"
+                            string="Определить лучшее задание"
+                            class="btn-primary"/>
+                    <notebook>
+                        <page name="tasks" string="Задания">
+                            <field name="task_ids"
+                                   context="{'default_lesson_id': id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="score"/>
+                                    <field name="state"/>
+                                    <field name="lesson_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="members" string="Участники">
+                            <field name="member_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <data>
+        <record model="ir.actions.act_window" id="robo_club.action_lesson">
+            <field name="name">Занятия</field>
+            <field name="res_model">robo.lesson</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="robo_club.action_report">
+            <field name="name">Отчёты</field>
+            <field name="res_model">robo.report</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem name="Клуб робототехники" id="robo_club.menu_root"/>
+
+        <menuitem name="Занятия"
+                  id="robo_club.menu_lesson"
+                  parent="robo_club.menu_root"
+                  action="robo_club.action_lesson"/>
+
+        <menuitem name="Отчёты наставников"
+                  id="robo_club.menu_report"
+                  parent="robo_club.menu_root"
+                  action="robo_club.action_report"/>
+    </data>
+</odoo>

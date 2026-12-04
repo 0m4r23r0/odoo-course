@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_robo_lesson"
+            model="ir.actions.report">
+        <field name="name">Список заданий занятия</field>
+        <field name="model">robo.lesson</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">robo_club.report_lesson_template</field>
+        <field name="report_file">robo_club.report_lesson_template</field>
+        <field name="binding_model_id"
+               ref="robo_club.model_robo_lesson"/>
+        <field name="print_report_name">'Список заданий - %s' % (object.name)</field>
+    </record>
+
+    <template id="report_lesson_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>
+                            Занятие №<span t-esc="o.id"/>
+                            «<span t-field="o.name"/>»
+                        </h2>
+                        <p>
+                            <strong>Дата и время:</strong>
+                            <span t-field="o.date"/>
+                        </p>
+                        <p t-if="o.report_id">
+                            <strong>Отчёт наставника:</strong>
+                            <span t-field="o.report_id"/>
+                        </p>
+                        <p>
+                            <strong>Количество участников:</strong>
+                            <span t-esc="o.member_count"/>
+                        </p>
+                        <h3>Список заданий:</h3>
+                        <t t-if="o.task_ids">
+                            <ol>
+                                <t t-foreach="o.task_ids" t-as="task">
+                                    <li>
+                                        <span t-field="task.name"/>
+                                        — баллы: <span t-field="task.score"/>
+                                        (<span t-field="task.state"/>)
+                                    </li>
+                                </t>
+                            </ol>
+                        </t>
+                        <t t-else="">
+                            <p>Задания не добавлены.</p>
+                        </t>
+                        <p>
+                            <strong>Всего заданий:</strong>
+                            <span t-esc="len(o.task_ids)"/>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

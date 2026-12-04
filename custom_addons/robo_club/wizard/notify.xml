@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_robo_notify_form" model="ir.ui.view">
+        <field name="name">robo.wizard.notify.form</field>
+        <field name="model">robo.wizard.notify</field>
+        <field name="arch" type="xml">
+            <form string="Уведомить участников">
+                <group>
+                    <field name="lesson_id" force_save="1"/>
+                    <field name="done" invisible="1"/>
+                    <field name="message" readonly="done"/>
+                    <field name="sent_count" invisible="not done"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Отправить"
+                            class="btn-primary" invisible="done"/>
+                    <button string="Закрыть" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_robo_notify" model="ir.actions.act_window">
+        <field name="name">Уведомить участников</field>
+        <field name="res_model">robo.wizard.notify</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="model_robo_lesson"/>
+        <field name="binding_view_types">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

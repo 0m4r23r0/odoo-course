@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_robo_lesson,robo.lesson,model_robo_lesson,base.group_user,1,1,1,1
+access_robo_report,robo.report,model_robo_report,base.group_user,1,1,1,1
+access_robo_task,robo.task,model_robo_task,base.group_user,1,1,1,1
+access_robo_wizard_notify,robo.wizard.notify,model_robo_wizard_notify,base.group_user,1,1,1,1
